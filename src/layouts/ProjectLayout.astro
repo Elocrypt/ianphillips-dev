@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { projects } from '../lib/projects';
 
 interface Props {
   frontmatter: {
@@ -8,27 +9,62 @@ interface Props {
     summary: string;
     tags?: string[];
   };
+  headings?: { depth: number; slug: string; text: string }[];
 }
 
-const { frontmatter } = Astro.props;
+const { frontmatter, headings = [] } = Astro.props;
 const date = new Date(frontmatter.date).toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
   timeZone: 'UTC',
 });
+
+const sections = headings.filter((h) => h.depth === 2);
+const here = Astro.url.pathname.replace(/\/$/, '');
+const others = projects.filter((p) => p.url.replace(/\/$/, '') !== here);
 ---
 
 <BaseLayout title={frontmatter.title} description={frontmatter.summary}>
-  <article class="prose">
-    <a class="back" href="/projects">← all projects</a>
-    <h1>{frontmatter.title}</h1>
-    <p class="meta">
-      <time datetime={frontmatter.date}>{date}</time>
-      {frontmatter.tags && frontmatter.tags.length > 0 && (
-        <span class="tags">{frontmatter.tags.map((t) => <span class="tag">{t}</span>)}</span>
-      )}
-    </p>
-    <slot />
-  </article>
+  <div class="page">
+    <article class="prose">
+      <p class="meta"><a href="/projects">All write-ups</a></p>
+      <h1>{frontmatter.title}</h1>
+      <p class="meta">
+        <time datetime={frontmatter.date}>{date}</time>
+      </p>
+      <slot />
+    </article>
+
+    <aside class="rail" aria-label="Write-up navigation">
+      {
+        sections.length > 1 && (
+          <section class="toc">
+            <h2>On this page</h2>
+            <ul>
+              {sections.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      {
+        others.length > 0 && (
+          <section>
+            <h2>More write-ups</h2>
+            <ul>
+              {others.map((p) => (
+                <li>
+                  <a href={p.url}>{p.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </aside>
+  </div>
 </BaseLayout>

@@ -1,4 +1,6 @@
 ---
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
 import '../styles/global.css';
 
 interface Props {
@@ -8,21 +10,18 @@ interface Props {
 
 const {
   title,
-  description = 'Ian Phillips: IT student, homelabber, and tinkerer based in Washington.',
+  description = 'Ian Phillips: IT student in Washington who runs his own network, hosts game servers, and writes mods.',
 } = Astro.props;
 
-const fullTitle = title ? `${title} · Ian Phillips` : 'Ian Phillips';
+const fullTitle = title ? `${title} | Ian Phillips` : 'Ian Phillips';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const nav = [
-  { href: '/', label: 'home' },
-  { href: '/projects', label: 'projects' },
-  { href: '/about', label: 'about' },
-  { href: '/resume', label: 'resume' },
+  { href: '/projects', label: 'Write-ups' },
+  { href: '/about', label: 'About' },
+  { href: '/resume', label: 'Resume' },
 ];
-
-const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
 <!doctype html>
@@ -30,7 +29,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light dark" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -45,13 +44,13 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/"><span class="accent">~/</span>ianphillips</a>
+        <a class="brand" href="/">Ian Phillips</a>
         <nav aria-label="Main">
           <ul>
             {
               nav.map((item) => (
                 <li>
-                  <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                  <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
                     {item.label}
                   </a>
                 </li>
@@ -68,11 +67,11 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <span>© {new Date().getFullYear()} Ian Phillips</span>
+        <span>Ian Phillips, Everett, WA</span>
         <span class="footer-links">
-          <a href="mailto:ian@ianphillips.dev">email</a>
-          <a href="https://github.com/Elocrypt" rel="me">github</a>
-          <a href="https://elo.observer">elo.observer</a>
+          <a href="mailto:ian@ianphillips.dev">Email</a>
+          <a href="https://github.com/Elocrypt" rel="me">GitHub</a>
+          <a href="https://www.linkedin.com/in/ian-phillips-it/" rel="me">LinkedIn</a>
         </span>
       </div>
     </footer>

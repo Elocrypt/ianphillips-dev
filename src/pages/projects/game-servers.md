@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/ProjectLayout.astro
-title: Hosting game servers for friends from my desktop
+title: Self-hosting game servers on my own hardware
 date: 2026-12-06
 summary: Years of running modded game servers on my own hardware with AMP, getting players connected without port forwarding, and what broke along the way.
 tags: [hosting, windows, networking, backups]
@@ -53,8 +53,6 @@ I've restored from these both for my own mistake above and after a mod update br
 Beyond my own servers, I've volunteered to help manage and develop for other people's game servers, connecting over RDP or through their web panels.
 
 The biggest was [TopGs (The Old People's Gaming Server)](https://servers.vintagestory.at/s/1026), a Vintage Story community server I helped run on and off from late 2024 into early 2026, about ten months of active work across two stretches. It regularly had 20 to 30 players online, with peaks around 40. I worked on mods and configuration, troubleshooting, and the infrastructure itself: which host to go with, what hardware to get, and which tools to use. I stepped back from it earlier this year to focus on college, and the server is still running.
-
-Years earlier, around 2010, I spent about a month helping manage a RuneScape private server and developing custom items for it.
 
 ## Security
 

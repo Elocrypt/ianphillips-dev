@@ -3,36 +3,53 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="About" description="About Ian Phillips: IT student, homelabber, and mod developer.">
-  <article class="prose">
-    <h1>About</h1>
-    <p class="lead">
-      I'm Ian. I've been taking computers apart and putting them back together since I was a kid,
-      and I'm now turning that into a career in IT.
-    </p>
+  <div class="page">
+    <article class="prose">
+      <h1>About</h1>
+      <p class="lead">
+        I'm Ian. I've been taking computers apart and putting them back together since I was a kid,
+        and I'm now turning that into a career in IT.
+      </p>
 
-    <p>
-      I'm in the Information Technology program at Everett Community College. Before that I studied
-      Game Art and Animation at AIE Seattle, where I ended up being the go-to person for the
-      technical side of the pipeline more than the art.
-    </p>
+      <p>
+        I'm in the Information Technology program at Everett Community College. Before that I studied
+        Game Art and Animation at AIE Seattle, where I ended up being the go-to person for the
+        technical side of the pipeline more than the art.
+      </p>
 
-    <p>
-      Most of what I know comes from doing it myself. I build my own PCs, run a homelab with my own
-      router and network segment, host modded game servers for friends, and write mods and tools for
-      games I play. When something breaks, I want to know why.
-    </p>
+      <p>
+        Most of what I know comes from doing it myself. I build my own PCs, run a homelab with my own
+        router and network segment, self-host modded game servers, and write mods and tools for
+        games I play. When something breaks, I want to know why.
+      </p>
 
-    <h2>What I'm looking for</h2>
-    <p>
-      An IT role or apprenticeship with a school, college, or government organization, either remote
-      or reachable from the Everett area.
-    </p>
+      <h2>What I'm looking for</h2>
+      <p>
+        An IT role or apprenticeship with a school, college, or government organization, either remote
+        or reachable from the Everett area.
+      </p>
+    </article>
 
-    <h2>Elsewhere</h2>
-    <ul>
-      <li><a href="https://github.com/Elocrypt">GitHub</a>: mods, tools, and this site's source</li>
-      <li><a href="https://elo.observer">elo.observer</a>: my personal site and game server hub</li>
-      <li><a href="mailto:ian@ianphillips.dev">ian@ianphillips.dev</a></li>
-    </ul>
-  </article>
+    <aside class="rail" aria-label="Quick facts">
+      <section>
+        <dl>
+          <dt>Based in</dt>
+          <dd>Everett, Washington</dd>
+          <dt>Studying</dt>
+          <dd>Information Technology (ATA), Everett Community College</dd>
+          <dt>Currently working on</dt>
+          <dd>A status page for my game servers, and updating my Vintage Story mods</dd>
+        </dl>
+      </section>
+      <section>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:ian@ianphillips.dev">ian@ianphillips.dev</a></li>
+          <li><a href="https://github.com/Elocrypt">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/ian-phillips-it/">LinkedIn</a></li>
+          <li><a href="/resume">Resume</a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
 </BaseLayout>

@@ -1,50 +1,48 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NetworkMap from '../components/NetworkMap.astro';
 import { projects } from '../lib/projects';
 
-const featured = projects.slice(0, 3);
+const fmt = (d: string) =>
+  new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
 ---
 
 <BaseLayout>
-  <section>
-    <p class="eyebrow">hi, i'm</p>
+  <section class="measure">
     <h1>Ian Phillips</h1>
     <p class="lead">
-      IT student at Everett Community College. I run a homelab, host game servers for friends, and
-      build mods and tools in my spare time. Based in Washington.
+      I'm studying IT at Everett Community College. Outside of class I run my own network, manage
+      my domains and DNS, and self-host game servers on my own hardware. I also write mods that
+      have been downloaded hundreds of thousands of times.
     </p>
     <p>
-      I'm working toward an IT role in a school, college, or government setting. This site is where I
-      document what I build and break along the way.
+      I'm looking for an IT role or apprenticeship with a school, college, or government
+      organization. Below is the setup I maintain, and what I've learned from it.
     </p>
   </section>
 
-  <section>
-    <h2>Recent projects</h2>
-    {
-      featured.length > 0 ? (
-        <ul class="cards">
-          {featured.map((p) => (
-            <li class="card">
-              <h3>
-                <a href={p.url}>{p.title}</a>
-              </h3>
-              <p>{p.summary}</p>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>Write-ups coming soon.</p>
-      )
-    }
-    <p><a href="/projects">All projects →</a></p>
-  </section>
+  <NetworkMap />
 
   <section>
+    <h2>Write-ups</h2>
+    <ul class="writeups">
+      {
+        projects.map((p) => (
+          <li>
+            <a href={p.url}>{p.title}</a>
+            <p>{p.summary}</p>
+            <p class="meta">{fmt(p.date)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="measure">
     <h2>Get in touch</h2>
     <p>
-      Email <a href="mailto:ian@ianphillips.dev">ian@ianphillips.dev</a>, or find my code on{' '}
-      <a href="https://github.com/Elocrypt">GitHub</a>.
+      Email <a href="mailto:ian@ianphillips.dev">ian@ianphillips.dev</a> or read my{' '}
+      <a href="/resume">resume</a>. My code is on <a href="https://github.com/Elocrypt">GitHub</a>.
     </p>
   </section>
 </BaseLayout>

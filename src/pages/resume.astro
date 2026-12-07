@@ -3,21 +3,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Resume" description="Resume for Ian Phillips.">
+  <div class="page">
   <article class="prose">
     <h1>Resume</h1>
-    <p><a href="/resume.pdf" download>Download PDF</a></p>
+    <p class="narrow-only"><a href="/resume.pdf" download>Download PDF</a></p>
 
-    <h2>Education</h2>
+    <h2 id="education">Education</h2>
     <p>
       <strong>Everett Community College</strong>, Information Technology (ATA)<br />
-      <span class="meta">2026 to present · expected 2028 to 2029</span>
+      <span class="meta">2026 to present, expected 2028</span>
     </p>
     <p>
       <strong>AIE Seattle</strong>, coursework in Game Art and Animation<br />
       <span class="meta">2014 to 2016</span>
     </p>
 
-    <h2>Skills</h2>
+    <h2 id="skills">Skills</h2>
     <ul>
       <li><strong>Networking:</strong> DNS (Cloudflare, DNSSEC), router setup and segmentation (GL.iNet / OpenWrt), encrypted DNS, VPN overlays (ZeroTier)</li>
       <li><strong>Systems:</strong> Windows, Linux (Fedora), dual-boot and boot repair, LUKS disk encryption, PC building</li>
@@ -25,18 +26,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <li><strong>Development:</strong> C# (game mods), JavaScript / Node.js, Astro, Git and GitHub</li>
     </ul>
 
-    <h2>Projects</h2>
+    <h2 id="projects">Projects</h2>
     <ul>
       <li><a href="/projects/rebuilding-my-domains">Rebuilding my domains on Cloudflare</a></li>
       <li><a href="https://mods.vintagestory.at/show/user/341F988399701B22FFDA">Vintage Story mods</a>: 12 public mods with about 284,000 downloads, plus about 189,000 more on two community patches I help maintain</li>
       <li><a href="https://www.nexusmods.com/melvoridle2/mods/55">Astrolabe</a>: a quality-of-life and utility mod for Melvor Idle 2</li>
     </ul>
 
-    <h2>Experience</h2>
+    <h2 id="experience">Experience</h2>
     <p>
       <strong>Server Administrator and Developer</strong>,{' '}
       <a href="https://servers.vintagestory.at/s/1026">TopGs (The Old People's Gaming Server)</a>, Vintage Story (volunteer)<br />
-      <span class="meta">Nov 2024 to Jun 2025, Dec 2025 to Mar 2026 · remote</span>
+      <span class="meta">Nov 2024 to Jun 2025, Dec 2025 to Mar 2026, remote</span>
     </p>
     <ul>
       <li>Managed a community game server regularly hosting 20 to 30 players, with peaks around 40.</li>
@@ -44,14 +45,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <li>Built TOPGS Patches, the server's custom mod of tweaks, bug fixes, and server-exclusive features.</li>
       <li>Developed and configured mods, and troubleshot crashes, compatibility issues, and player problems.</li>
       <li>Worked remotely over RDP and web-based control panels.</li>
-    </ul>
-
-    <p>
-      <strong>Server Developer</strong>, RuneScape private server (volunteer)<br />
-      <span class="meta">About one month · around 2010</span>
-    </p>
-    <ul>
-      <li>Helped manage the server and developed custom in-game items.</li>
     </ul>
 
     <p>
@@ -65,5 +58,48 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <li>Electron-based game (2022): modified the game's JavaScript, shipped versioned releases with changelogs, ran feature votes with users, and rolled back a change after user-reported lock-ups.</li>
     </ul>
 
+    <h2 id="work-history">Work history</h2>
+    <p>
+      <strong>Career break</strong>, health<br />
+      <span class="meta">Mar 2022 to present</span>
+    </p>
+    <p>
+      <strong>GMP Micro-Cleaner Sanitization Specialist</strong>, Controlled Contamination Services<br />
+      <span class="meta">Sep 2020 to Mar 2022, full-time, contract cleaning company</span>
+    </p>
+    <ul>
+      <li>GMP cleaning and sanitization of controlled manufacturing areas at client biologics sites, mainly AGC Biologics in Bothell, plus Just-Evotec Biologics in Seattle.</li>
+      <li>Followed strict SOPs and contamination-control procedures in a regulated cleanroom environment.</li>
+    </ul>
+    <p>
+      <strong>Fulfillment Center Associate</strong>, Amazon<br />
+      <span class="meta">Sep 2018 to Nov 2019, Washington</span>
+    </p>
   </article>
+
+  <aside class="rail" aria-label="Resume">
+    <section>
+      <h2>Get a copy</h2>
+      <p><a href="/resume.pdf" download>Download PDF</a></p>
+    </section>
+    <section class="toc">
+      <h2>Sections</h2>
+      <ul>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#work-history">Work history</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:ian@ianphillips.dev">ian@ianphillips.dev</a></li>
+        <li><a href="https://github.com/Elocrypt">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/ian-phillips-it/">LinkedIn</a></li>
+      </ul>
+    </section>
+  </aside>
+  </div>
 </BaseLayout>

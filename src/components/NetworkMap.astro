@@ -1,0 +1,295 @@
+---
+// The homepage map: a diagram of the setup I actually run.
+// Wide screens get the SVG; narrow screens get the same data as a nested list.
+
+type Status = 'live' | 'mine' | 'external' | 'planned';
+
+interface Node {
+  id: string;
+  title: string;
+  sub: string;
+  status: Status;
+  zone: 'home' | 'hosted';
+  href?: string;
+  box: [x: number, y: number, w: number, h: number];
+}
+
+interface Edge {
+  points: [number, number][];
+  dashed?: boolean;
+}
+
+const nodes: Node[] = [
+  { id: 'gateway', zone: 'home', title: 'ISP gateway', sub: 'Shared, no admin access', status: 'external', box: [50, 104, 210, 62] },
+  { id: 'router', zone: 'home', title: 'Flint 2 router', sub: 'My network, encrypted DNS', status: 'mine', href: '/projects/homelab-network', box: [50, 204, 210, 62] },
+  { id: 'desktop', zone: 'home', title: 'Desktop', sub: 'Windows, AMP game servers', status: 'live', href: '/projects/game-servers', box: [50, 304, 210, 62] },
+  { id: 'zerotier', zone: 'home', title: 'ZeroTier', sub: 'Private player network', status: 'mine', box: [300, 204, 196, 62] },
+  { id: 'playit', zone: 'home', title: 'playit.gg', sub: 'Public tunnels, setting up', status: 'planned', box: [300, 304, 196, 62] },
+  { id: 'github', zone: 'hosted', title: 'GitHub', sub: 'Site source', status: 'mine', box: [560, 104, 140, 62] },
+  { id: 'cloudflare', zone: 'hosted', title: 'Cloudflare', sub: 'DNS, DNSSEC, email, hosting', status: 'live', href: '/projects/rebuilding-my-domains', box: [730, 104, 270, 62] },
+  { id: 'site', zone: 'hosted', title: 'ianphillips.dev', sub: 'This site', status: 'live', box: [560, 234, 160, 62] },
+  { id: 'elo', zone: 'hosted', title: 'elo.observer', sub: 'In progress', status: 'planned', box: [732, 234, 136, 62] },
+  { id: 'proton', zone: 'hosted', title: 'Proton Mail', sub: 'Domain inbox', status: 'mine', box: [880, 234, 120, 62] },
+];
+
+const edges: Edge[] = [
+  { points: [[155, 34], [155, 104]] },
+  { points: [[155, 166], [155, 204]] },
+  { points: [[155, 266], [155, 304]] },
+  { points: [[260, 322], [280, 322], [280, 235], [300, 235]] },
+  { points: [[260, 348], [300, 348]], dashed: true },
+  { points: [[398, 204], [398, 34]] },
+  { points: [[496, 335], [508, 335], [508, 34]], dashed: true },
+  { points: [[700, 135], [730, 135]] },
+  { points: [[900, 104], [900, 34]] },
+  { points: [[800, 166], [800, 200], [640, 200], [640, 234]] },
+  { points: [[800, 200], [800, 234]], dashed: true },
+  { points: [[800, 200], [940, 200], [940, 234]] },
+];
+
+const d = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+
+const zones = [
+  { id: 'home', label: 'At home', box: [24, 58, 496, 334] },
+  { id: 'hosted', label: 'Hosted', box: [540, 58, 476, 334] },
+] as const;
+---
+
+<figure class="map">
+  <svg class="map-svg" viewBox="20 0 1000 410" role="group" aria-labelledby="map-caption">
+    <line class="internet" x1="24" y1="34" x2="1016" y2="34" />
+    <text class="zone-label" x="24" y="22">Internet</text>
+
+    {zones.map((z) => (
+      <g>
+        <rect class="zone" x={z.box[0]} y={z.box[1]} width={z.box[2]} height={z.box[3]} rx="10" />
+        <text class="zone-label" x={z.box[0] + 16} y={z.box[1] + 28}>{z.label}</text>
+      </g>
+    ))}
+
+    {edges.map((e) => (
+      e.dashed
+        ? <path class="edge edge-dashed" d={d(e.points)} />
+        : <path class="edge" d={d(e.points)} pathLength="1" />
+    ))}
+
+    {nodes.map((n) => {
+      const [x, y, w, h] = n.box;
+      const body = (
+        <>
+          <rect class="node-box" x={x} y={y} width={w} height={h} rx="6" />
+          <text class="node-title" x={x + 14} y={y + 26}>{n.title}</text>
+          <text class="node-sub" x={x + 14} y={y + 46}>{n.sub}</text>
+          {n.status === 'live' && <circle class="node-live" cx={x + w - 14} cy={y + 14} r="4.5" />}
+        </>
+      );
+      return n.href ? (
+        <a class={`node node-${n.status} node-link`} href={n.href}>
+          <title>{`${n.title}: read the write-up`}</title>
+          {body}
+        </a>
+      ) : (
+        <g class={`node node-${n.status}`}>{body}</g>
+      );
+    })}
+  </svg>
+
+  <div class="map-list">
+    {zones.map((z) => (
+      <section>
+        <h3>{z.label}</h3>
+        <ul>
+          {nodes.filter((n) => n.zone === z.id).map((n) => (
+            <li class={`node-${n.status}`}>
+              {n.href ? <a href={n.href}>{n.title}</a> : <span class="li-title">{n.title}</span>}
+              <span class="li-sub">{n.sub}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <figcaption id="map-caption">
+    The setup I run. Solid outlines are mine, dashed ones I don't control or haven't finished,
+    a green dot means it's live, and underlined names have a write-up.
+  </figcaption>
+</figure>
+
+<style>
+  .map {
+    margin: 2.5rem 0 3rem;
+  }
+
+  .map-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--font);
+  }
+
+  .internet {
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+
+  .zone {
+    fill: var(--surface);
+    stroke: var(--rule);
+  }
+
+  .zone-label {
+    fill: var(--muted);
+    font-size: 15px;
+  }
+
+  .edge {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.5;
+  }
+
+  .edge-dashed {
+    stroke-dasharray: 5 5;
+  }
+
+  .node-box {
+    fill: var(--bg);
+    stroke: var(--ink);
+    stroke-width: 1.25;
+  }
+
+  .node-external .node-box,
+  .node-planned .node-box {
+    stroke: var(--muted);
+    stroke-dasharray: 5 4;
+  }
+
+  .node-title {
+    fill: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .node-sub {
+    fill: var(--muted);
+    font-size: 13px;
+  }
+
+  .node-live {
+    fill: var(--live);
+  }
+
+  .node-link .node-title {
+    fill: var(--signal);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .node-link:hover .node-box,
+  .node-link:focus-visible .node-box {
+    stroke: var(--signal);
+    stroke-width: 2.5;
+  }
+
+  .node-link:focus-visible {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .edge:not(.edge-dashed) {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw 700ms ease-out 150ms forwards;
+    }
+  }
+
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Narrow screens: the diagram becomes a list */
+  .map-list {
+    display: none;
+  }
+
+  @media (max-width: 680px) {
+    .map-svg {
+      display: none;
+    }
+
+    .map-list {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .map-list h3 {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin: 0 0 0.5rem;
+    }
+
+    .map-list ul {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 1rem;
+      border-left: 1.5px solid var(--muted);
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .map-list li {
+      position: relative;
+      display: grid;
+      padding: 0.5rem 0.75rem;
+      border: 1.25px solid var(--ink);
+      border-radius: 6px;
+      background: var(--bg);
+    }
+
+    .map-list li::before {
+      content: '';
+      position: absolute;
+      left: calc(-1rem - 1.5px);
+      top: 1.2rem;
+      width: 1rem;
+      border-top: 1.5px solid var(--muted);
+    }
+
+    .map-list li.node-external,
+    .map-list li.node-planned {
+      border: 1.25px dashed var(--muted);
+    }
+
+    .map-list li.node-live::after {
+      content: '';
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--live);
+    }
+
+    .map-list .li-title,
+    .map-list a {
+      font-weight: 700;
+    }
+
+    .map-list .li-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  }
+
+  figcaption {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 38rem;
+  }
+</style>
