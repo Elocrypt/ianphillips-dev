@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects } from '../../lib/projects';
+
+const fmt = (d: string) =>
+  new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' });
+---
+
+<BaseLayout title="Projects" description="Homelab, networking, and software projects by Ian Phillips.">
+  <h1>Projects</h1>
+  <p class="lead">Write-ups on things I've set up, fixed, or built.</p>
+
+  <ul class="cards">
+    {
+      projects.map((p) => (
+        <li class="card">
+          <h3>
+            <a href={p.url}>{p.title}</a>
+          </h3>
+          <p>{p.summary}</p>
+          <p class="meta">
+            <time datetime={p.date}>{fmt(p.date)}</time>
+            {p.tags && <span class="tags">{p.tags.map((t) => <span class="tag">{t}</span>)}</span>}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>

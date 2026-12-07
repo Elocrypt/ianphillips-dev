@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Resume" description="Resume for Ian Phillips.">
+  <article class="prose">
+    <h1>Resume</h1>
+    <p><a href="/resume.pdf" download>Download PDF</a></p>
+
+    <h2>Education</h2>
+    <p>
+      <strong>Everett Community College</strong>, Information Technology (ATA)<br />
+      <span class="meta">2026 to present · expected 2028 to 2029</span>
+    </p>
+    <p>
+      <strong>AIE Seattle</strong>, coursework in Game Art and Animation<br />
+      <span class="meta">2014 to 2016</span>
+    </p>
+
+    <h2>Skills</h2>
+    <ul>
+      <li><strong>Networking:</strong> DNS (Cloudflare, DNSSEC), router setup and segmentation (GL.iNet / OpenWrt), encrypted DNS, VPN overlays (ZeroTier)</li>
+      <li><strong>Systems:</strong> Windows, Linux (Fedora), dual-boot and boot repair, LUKS disk encryption, PC building</li>
+      <li><strong>Services:</strong> game server hosting (AMP), cloud VMs (Oracle Cloud), email routing, password management and 2FA</li>
+      <li><strong>Development:</strong> C# (game mods), JavaScript / Node.js, Astro, Git and GitHub</li>
+    </ul>
+
+    <h2>Projects</h2>
+    <ul>
+      <li><a href="/projects/rebuilding-my-domains">Rebuilding my domains on Cloudflare</a></li>
+      <li><a href="https://mods.vintagestory.at/show/user/341F988399701B22FFDA">Vintage Story mods</a>: 12 public mods with about 284,000 downloads, plus about 189,000 more on two community patches I help maintain</li>
+      <li><a href="https://www.nexusmods.com/melvoridle2/mods/55">Astrolabe</a>: a quality-of-life and utility mod for Melvor Idle 2</li>
+    </ul>
+
+    <h2>Experience</h2>
+    <p>
+      <strong>Server Administrator and Developer</strong>,
+      <a href="https://servers.vintagestory.at/s/1026">TopGs (The Old People's Gaming Server)</a>, Vintage Story (volunteer)<br />
+      <span class="meta">Nov 2024 to Jun 2025, Dec 2025 to Mar 2026 · remote</span>
+    </p>
+    <ul>
+      <li>Managed a community game server regularly hosting 20 to 30 players, with peaks around 40.</li>
+      <li>Planned the infrastructure: recommended the hosting provider, hardware, and tooling, and handled server setup.</li>
+      <li>Built TOPGS Patches, the server's custom mod of tweaks, bug fixes, and server-exclusive features.</li>
+      <li>Developed and configured mods, and troubleshot crashes, compatibility issues, and player problems.</li>
+      <li>Worked remotely over RDP and web-based control panels.</li>
+    </ul>
+
+    <p>
+      <strong>Server Developer</strong>, RuneScape private server (volunteer)<br />
+      <span class="meta">About one month · around 2010</span>
+    </p>
+    <ul>
+      <li>Helped manage the server and developed custom in-game items.</li>
+    </ul>
+
+    <p>
+      <strong>Independent Mod Developer</strong><br />
+      <span class="meta">2022, Nov 2024 to present</span>
+    </p>
+    <ul>
+      <li>Vintage Story (Nov 2024 to present): authored 12 public mods in C# with about 284,000 combined downloads, led by HUD Clock (164,000+), StepUp Advanced (61,000+), and Room Tools (31,000+). Rewrote Alternative Map Icon Renderer. Took occasional commissioned work.</li>
+      <li>Help maintain Medieval Expansion and Workbench Expansion patches (about 189,000 combined downloads): keeping them working across game versions and fixing bugs and design problems.</li>
+      <li>Melvor Idle 2 (Nov 2026 to present): released Astrolabe, a utility mod on Nexus Mods.</li>
+      <li>Electron-based game (2022): modified the game's JavaScript, shipped versioned releases with changelogs, ran feature votes with users, and rolled back a change after user-reported lock-ups.</li>
+    </ul>
+
+  </article>
+</BaseLayout>

@@ -1,16 +1,50 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../lib/projects';
+
+const featured = projects.slice(0, 3);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <section>
+    <p class="eyebrow">hi, i'm</p>
+    <h1>Ian Phillips</h1>
+    <p class="lead">
+      IT student at Everett Community College. I run a homelab, host game servers for friends, and
+      build mods and tools in my spare time. Based in Washington.
+    </p>
+    <p>
+      I'm working toward an IT role in a school, college, or government setting. This site is where I
+      document what I build and break along the way.
+    </p>
+  </section>
+
+  <section>
+    <h2>Recent projects</h2>
+    {
+      featured.length > 0 ? (
+        <ul class="cards">
+          {featured.map((p) => (
+            <li class="card">
+              <h3>
+                <a href={p.url}>{p.title}</a>
+              </h3>
+              <p>{p.summary}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>Write-ups coming soon.</p>
+      )
+    }
+    <p><a href="/projects">All projects →</a></p>
+  </section>
+
+  <section>
+    <h2>Get in touch</h2>
+    <p>
+      Email <a href="mailto:ian@ianphillips.dev">ian@ianphillips.dev</a>, or find my code on
+      <a href="https://github.com/Elocrypt">GitHub</a>.
+    </p>
+  </section>
+</BaseLayout>
